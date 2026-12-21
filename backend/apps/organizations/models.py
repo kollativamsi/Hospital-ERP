@@ -30,3 +30,26 @@ class Membership(models.Model):
     role = models.CharField(max_length=20, choices=Role.choices)
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "branch"], name="unique_user_branch")]
+
+class Department(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    branch = models.ForeignKey(Branch, on_delete=models.PROTECT, related_name="departments")
+    name = models.CharField(max_length=120)
+    code = models.CharField(max_length=20)
+    active = models.BooleanField(default=True)
+    class Meta:
+        ordering = ["name"]
+        constraints = [models.UniqueConstraint(fields=["branch", "code"], name="unique_branch_department_code")]
+    def __str__(self): return self.name
+
+class Practitioner(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    department = models.ForeignKey(Department, on_delete=models.PROTECT, related_name="practitioners")
+    full_name = models.CharField(max_length=160)
+    registration_number = models.CharField(max_length=80)
+    specialty = models.CharField(max_length=120, blank=True)
+    active = models.BooleanField(default=True)
+    class Meta:
+        ordering = ["full_name"]
+        constraints = [models.UniqueConstraint(fields=["department", "registration_number"], name="unique_department_registration")]
+    def __str__(self): return self.full_name

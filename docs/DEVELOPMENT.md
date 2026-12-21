@@ -13,7 +13,9 @@
 - [x] PostgreSQL environment configuration and local development documentation
 
 ## Next implementation tasks
-- [ ] Add department and practitioner master data
+- [x] Department and practitioner models, branch-scoped API and directory screens
+- [x] Authorized hospital branch directory
+- [x] Prebuilt local browser preview (Windows-compatible; no native Node addon execution)
 - [ ] Add appointments, schedules and conflict checks
 - [ ] Add organization-level UHID and duplicate-patient governance
 - [ ] Add patient clinical consent, audit trails and retention controls

@@ -2,6 +2,20 @@
 
 A development prototype for customizable, multi-branch hospital deployments. No real patient or employee data should be entered. Not production-ready.
 
+## Open the dashboard without Vite on Windows
+
+The repository includes a prebuilt browser preview for environments where the native Windows Node build tool is unavailable or blocked. It uses the same React source, but does not need npm, Rollup, or a change to Windows security settings.
+
+From the **repository root** in VS Code PowerShell:
+
+```powershell
+py -m http.server 5173 --bind 127.0.0.1 --directory preview
+```
+
+Open http://127.0.0.1:5173. This static server supports **synthetic demo mode only**. If the Python launcher is unavailable, use `python` instead of `py`. Do not enter real patient data. No live hot reload; the preview must be rebuilt after source changes.
+
+For live backend access instead, start Django with the development setup below, and open http://127.0.0.1:8000/ (Django serves the preview in DEBUG mode only). Create the authorized user and branch in Django admin, sign in to the dashboard, and use a branch administrator membership for editing departments and practitioners.
+
 ## Run the dashboard in VS Code (Windows)
 
 1. Open VS Code, then **Terminal → New Terminal**.
@@ -63,4 +77,4 @@ For independent hospital customers, deploy separate application instances and da
 
 Backend (using the development environment variables above): `python manage.py check`, `python manage.py makemigrations --check --dry-run`, `python manage.py test`. Frontend: `npm ci`, `npm run build`.
 
-V0.1 provides an actual branch-scoped patient register and account/session foundation, not a completed clinical or billing system. Illustrative metrics are shown only in demo mode; unsupported live metrics are unavailable. Audit, MFA, deployment hardening, patient privacy controls, clinical workflows, integration tests and operational reviews remain necessary before production.
+V0.1 provides an actual branch-scoped patient register, department and practitioner directories, and account/session foundation, not a completed clinical or billing system. Illustrative metrics are shown only in demo mode; unsupported live metrics are unavailable. Audit, MFA, deployment hardening, patient privacy controls, clinical workflows, integration tests and operational reviews remain necessary before production.

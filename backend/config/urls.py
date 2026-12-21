@@ -3,12 +3,14 @@ from django.http import JsonResponse
 from django.urls import path, include
 from rest_framework.routers import SimpleRouter
 from apps.accounts import views as accounts
-from apps.organizations.views import branches
+from apps.organizations.views import branches, DepartmentViewSet, PractitionerViewSet
 from apps.patients.views import PatientViewSet
 from apps.dashboard.views import summary
 
 router = SimpleRouter()
 router.register("patients", PatientViewSet, basename="patient")
+router.register("departments", DepartmentViewSet, basename="department")
+router.register("practitioners", PractitionerViewSet, basename="practitioner")
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/health/", lambda request: JsonResponse({"status": "ok"})),
@@ -19,3 +21,21 @@ urlpatterns = [
     path("api/v1/dashboard/summary/", summary),
     path("api/v1/", include(router.urls)),
 ]
+
+# Serve the checked-in browser build only for local development.
+# Production deployments must serve built assets through their trusted web server.
+from django.conf import settings
+from django.http import FileResponse, Http404
+from django.views.static import serve
+
+if settings.DEBUG:
+    preview_root = settings.BASE_DIR.parent / "preview"
+    def development_preview(request):
+        index = preview_root / "index.html"
+        if not index.is_file():
+            raise Http404("Build the frontend preview first.")
+        return FileResponse(index.open("rb"), content_type="text/html; charset=utf-8")
+    urlpatterns += [
+        path("", development_preview),
+        path("assets/<path:path>", serve, {"document_root": preview_root / "assets"}),
+    ]
