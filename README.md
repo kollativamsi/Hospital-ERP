@@ -67,6 +67,7 @@ SQLite is enabled only in debug mode for simpler setup. To use PostgreSQL, copy 
 - `backend/apps/accounts`: custom user and session authentication
 - `backend/apps/organizations`: hierarchy and branch authorization
 - `backend/apps/patients`: patient register and API
+- `backend/apps/appointments`: branch-scoped 30-minute availability, booking and queue transitions
 - `backend/apps/dashboard`: authorized summary endpoint
 - `frontend`: responsive React/TypeScript dashboard and planned-module navigation
 - `docs/DEVELOPMENT.md`: implementation checklist
@@ -78,3 +79,7 @@ For independent hospital customers, deploy separate application instances and da
 Backend (using the development environment variables above): `python manage.py check`, `python manage.py makemigrations --check --dry-run`, `python manage.py test`. Frontend: `npm ci`, `npm run build`.
 
 V0.1 provides an actual branch-scoped patient register, department and practitioner directories, and account/session foundation, not a completed clinical or billing system. Illustrative metrics are shown only in demo mode; unsupported live metrics are unavailable. Audit, MFA, deployment hardening, patient privacy controls, clinical workflows, integration tests and operational reviews remain necessary before production.
+
+## Appointment workflow (development prototype)
+
+Under **Appointments**, select a date (IST), open a future 30-minute slot as branch administrator, then book an existing patient as branch administrator or receptionist. The same doctor slot cannot have two active bookings; a patient cannot book two doctors for the same time. Cancellation frees the slot. On the visit date, authorized staff can check in, start a visit and mark it complete; these are administrative statuses, not clinical encounters. The preview uses synthetic samples; demo changes may reset when leaving the screen.

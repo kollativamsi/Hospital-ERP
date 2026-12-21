@@ -16,7 +16,9 @@
 - [x] Department and practitioner models, branch-scoped API and directory screens
 - [x] Authorized hospital branch directory
 - [x] Prebuilt local browser preview (Windows-compatible; no native Node addon execution)
-- [ ] Add appointments, schedules and conflict checks
+- [x] Add dated doctor availability, fixed 30-minute appointment slots and conflict checks
+- [x] Appointment calendar, booking, cancellation and administrative queue transitions
+- [ ] Add recurring schedules, holidays, rescheduling and clinical encounters
 - [ ] Add organization-level UHID and duplicate-patient governance
 - [ ] Add patient clinical consent, audit trails and retention controls
 - [ ] Add granular role permissions and MFA; harden authentication with rate limiting

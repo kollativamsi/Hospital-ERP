@@ -6,11 +6,14 @@ from apps.accounts import views as accounts
 from apps.organizations.views import branches, DepartmentViewSet, PractitionerViewSet
 from apps.patients.views import PatientViewSet
 from apps.dashboard.views import summary
+from apps.appointments.views import SlotViewSet, AppointmentViewSet
 
 router = SimpleRouter()
 router.register("patients", PatientViewSet, basename="patient")
 router.register("departments", DepartmentViewSet, basename="department")
 router.register("practitioners", PractitionerViewSet, basename="practitioner")
+router.register("availability", SlotViewSet, basename="availability")
+router.register("appointments", AppointmentViewSet, basename="appointment")
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/health/", lambda request: JsonResponse({"status": "ok"})),
