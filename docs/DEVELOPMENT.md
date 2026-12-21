@@ -22,7 +22,10 @@
 - [ ] Add organization-level UHID and duplicate-patient governance
 - [ ] Add patient clinical consent, audit trails and retention controls
 - [ ] Add granular role permissions and MFA; harden authentication with rate limiting
-- [ ] OPD encounters and approved clinical notes
+- [x] OPD clinician assignment, checked-in worklist, draft clinical encounters, measured vitals and clinical notes
+- [x] Clinician-recorded medication and lab request entries; read-only finalized records
+- [x] Initial encounter detail access and action logs
+- [ ] Clinical amendment/version history, patient longitudinal record, signed prescription export, pharmacy and LIS integration
 - [ ] IPD admissions, wards, beds and transactions
 - [ ] Billing and payments with financial controls
 - [ ] Pharmacy, laboratory, radiology and inventory

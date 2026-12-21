@@ -83,3 +83,9 @@ V0.1 provides an actual branch-scoped patient register, department and practitio
 ## Appointment workflow (development prototype)
 
 Under **Appointments**, select a date (IST), open a future 30-minute slot as branch administrator, then book an existing patient as branch administrator or receptionist. The same doctor slot cannot have two active bookings; a patient cannot book two doctors for the same time. Cancellation frees the slot. On the visit date, authorized staff can check in, start a visit and mark it complete; these are administrative statuses, not clinical encounters. The preview uses synthetic samples; demo changes may reset when leaving the screen.
+
+## OPD consultation workflow (prototype)
+
+In Django admin, create a trusted clinical user with a **Clinician** membership for the applicable branch and a **Clinical assignment** connecting the user to the correct Practitioner. A branch administrator opens availability, and reception books and checks in a patient. Sign in as the assigned clinician and open **OPD** to start today's checked-in visit. Save measured vitals, clinical observations, clinician-entered medication instructions and requested tests. Finalizing locks the encounter against API edits and completes its appointment.
+
+Clinical charts are restricted to assigned clinician accounts; receptionist, viewer, and branch-administrator roles cannot access the clinical API. Initial activity logs capture encounter details access and draft/finalization actions, not a complete versioned medical record or regulatory audit. Medication and lab entries are documentation only; there is no automated prescribing, clinical decision support, dispensing, or LIS processing. Encounter history is limited to the clinician's own assigned records (latest 100). Use fictional data only. Demo records are temporary and sample clinical visits are separate from demo appointments.

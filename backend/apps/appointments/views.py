@@ -131,6 +131,8 @@ class AppointmentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixin
             appointment=Appointment.objects.select_for_update().get(pk=ref.pk)
             if appointment.patient.branch_id!=branch.id or appointment.slot.practitioner.department.branch_id!=branch.id:
                 raise PermissionDenied("Record outside this branch.")
+            if hasattr(appointment, "encounter"):
+                raise ValidationError({"status":"An active clinical encounter manages this appointment."})
             if target not in TRANSITIONS[appointment.status]:
                 raise ValidationError({"status":"This status change is not allowed."})
             if target in ("checked_in","in_consultation","completed") and timezone.localtime(appointment.slot.starts_at).date()!=timezone.localdate():

@@ -24,6 +24,7 @@ class Membership(models.Model):
     class Role(models.TextChoices):
         ADMIN = "admin", "Branch administrator"
         RECEPTIONIST = "receptionist", "Receptionist"
+        CLINICIAN = "clinician", "Clinician"
         VIEWER = "viewer", "Read only"
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="memberships")
     branch = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="memberships")
