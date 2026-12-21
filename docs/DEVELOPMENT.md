@@ -29,7 +29,9 @@
 - [x] IPD wards, rooms, beds, admissions, allocation history and clinician-authorized administrative discharge
 - [ ] IPD nursing notes, treatment records, discharge summary and billing clearance
 - [ ] Billing and payments with financial controls
-- [ ] Pharmacy, laboratory, radiology and inventory
+- [x] Pharmacy catalogue, batch stock, expiry tracking, receipt ledger and pharmacist-only finalized-order dispensing
+- [ ] Structured prescription quantities, partial dispensing, returns, stock reconciliation and pharmacy billing
+- [ ] Laboratory, radiology and inventory
 - [ ] HRMS, payroll, procurement, insurance and accounting
 - [ ] Secure deployment, PostgreSQL integration tests, accessibility and end-to-end tests
 - [ ] Hospital stakeholder validation, privacy and security review before any real data

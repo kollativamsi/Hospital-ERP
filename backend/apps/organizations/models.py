@@ -25,6 +25,7 @@ class Membership(models.Model):
         ADMIN = "admin", "Branch administrator"
         RECEPTIONIST = "receptionist", "Receptionist"
         CLINICIAN = "clinician", "Clinician"
+        PHARMACIST = "pharmacist", "Pharmacist"
         VIEWER = "viewer", "Read only"
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="memberships")
     branch = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="memberships")
