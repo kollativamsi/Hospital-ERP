@@ -31,7 +31,10 @@
 - [ ] Billing and payments with financial controls
 - [x] Pharmacy catalogue, batch stock, expiry tracking, receipt ledger and pharmacist-only finalized-order dispensing
 - [ ] Structured prescription quantities, partial dispensing, returns, stock reconciliation and pharmacy billing
-- [ ] Laboratory, radiology and inventory
+- [x] Laboratory test catalogue, finalized OPD test requests, sample tracking, result entry and separate approval
+- [x] Approved report view with browser print/PDF prototype and assigned clinician retrieval
+- [ ] Structured analytes, reference ranges, critical-result review, sample rejection/recollection, corrected reports and instrument integration
+- [ ] Radiology and inventory
 - [ ] HRMS, payroll, procurement, insurance and accounting
 - [ ] Secure deployment, PostgreSQL integration tests, accessibility and end-to-end tests
 - [ ] Hospital stakeholder validation, privacy and security review before any real data
