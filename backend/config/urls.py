@@ -8,6 +8,7 @@ from apps.patients.views import PatientViewSet
 from apps.dashboard.views import summary
 from apps.appointments.views import SlotViewSet, AppointmentViewSet
 from apps.clinical.views import EncounterViewSet
+from apps.inpatient.views import WardViewSet, RoomViewSet, BedViewSet, AdmissionViewSet
 
 router = SimpleRouter()
 router.register("patients", PatientViewSet, basename="patient")
@@ -16,6 +17,10 @@ router.register("practitioners", PractitionerViewSet, basename="practitioner")
 router.register("availability", SlotViewSet, basename="availability")
 router.register("appointments", AppointmentViewSet, basename="appointment")
 router.register("encounters", EncounterViewSet, basename="encounter")
+router.register("wards", WardViewSet, basename="ward")
+router.register("rooms", RoomViewSet, basename="room")
+router.register("beds", BedViewSet, basename="bed")
+router.register("admissions", AdmissionViewSet, basename="admission")
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/health/", lambda request: JsonResponse({"status": "ok"})),

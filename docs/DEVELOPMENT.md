@@ -5,7 +5,7 @@
 - [x] Custom user and session authentication with CSRF
 - [x] Organization, hospital, branch and branch membership models
 - [x] Branch-scoped patient CRUD (create, read, update; deletion intentionally unavailable)
-- [x] Dashboard summary API (patient count only)
+- [x] Dashboard summary API (patient, appointments and bed occupancy)
 - [x] Responsive React/TypeScript premium navigation shell
 - [x] Synthetic demo dashboard, patient list, search and registration
 - [x] Placeholder screens for planned ERP modules
@@ -18,7 +18,7 @@
 - [x] Prebuilt local browser preview (Windows-compatible; no native Node addon execution)
 - [x] Add dated doctor availability, fixed 30-minute appointment slots and conflict checks
 - [x] Appointment calendar, booking, cancellation and administrative queue transitions
-- [ ] Add recurring schedules, holidays, rescheduling and clinical encounters
+- [ ] Add recurring schedules, holidays and rescheduling
 - [ ] Add organization-level UHID and duplicate-patient governance
 - [ ] Add patient clinical consent, audit trails and retention controls
 - [ ] Add granular role permissions and MFA; harden authentication with rate limiting
@@ -26,7 +26,8 @@
 - [x] Clinician-recorded medication and lab request entries; read-only finalized records
 - [x] Initial encounter detail access and action logs
 - [ ] Clinical amendment/version history, patient longitudinal record, signed prescription export, pharmacy and LIS integration
-- [ ] IPD admissions, wards, beds and transactions
+- [x] IPD wards, rooms, beds, admissions, allocation history and clinician-authorized administrative discharge
+- [ ] IPD nursing notes, treatment records, discharge summary and billing clearance
 - [ ] Billing and payments with financial controls
 - [ ] Pharmacy, laboratory, radiology and inventory
 - [ ] HRMS, payroll, procurement, insurance and accounting
