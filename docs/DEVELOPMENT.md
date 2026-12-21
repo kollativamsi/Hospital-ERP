@@ -1,0 +1,30 @@
+# Hospital ERP — V0.1 development tracker
+
+## Week 1 foundation
+- [x] Modular Django + REST framework project
+- [x] Custom user and session authentication with CSRF
+- [x] Organization, hospital, branch and branch membership models
+- [x] Branch-scoped patient CRUD (create, read, update; deletion intentionally unavailable)
+- [x] Dashboard summary API (patient count only)
+- [x] Responsive React/TypeScript premium navigation shell
+- [x] Synthetic demo dashboard, patient list, search and registration
+- [x] Placeholder screens for planned ERP modules
+- [x] Initial migrations and backend isolation tests
+- [x] PostgreSQL environment configuration and local development documentation
+
+## Next implementation tasks
+- [ ] Add department and practitioner master data
+- [ ] Add appointments, schedules and conflict checks
+- [ ] Add organization-level UHID and duplicate-patient governance
+- [ ] Add patient clinical consent, audit trails and retention controls
+- [ ] Add granular role permissions and MFA; harden authentication with rate limiting
+- [ ] OPD encounters and approved clinical notes
+- [ ] IPD admissions, wards, beds and transactions
+- [ ] Billing and payments with financial controls
+- [ ] Pharmacy, laboratory, radiology and inventory
+- [ ] HRMS, payroll, procurement, insurance and accounting
+- [ ] Secure deployment, PostgreSQL integration tests, accessibility and end-to-end tests
+- [ ] Hospital stakeholder validation, privacy and security review before any real data
+
+## Design decisions
+Modular monolith with separately deployed databases for unrelated clients. The prototype uses branch-level patient registration; eventual cross-branch patient identity must be explicitly designed and authorized. The UI uses custom CSS and Lucide icons rather than Tailwind at this stage. Demo-mode data is temporary and is never transmitted to Django. Backend mode uses Django sessions and branch memberships; unimplemented modules do not fabricate live data.
